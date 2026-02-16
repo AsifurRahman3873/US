@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>কলিজার টুকরা?</title>
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --primary:#b0003a;
+      --primary2:#ff4d7d;
+      --card:#ffffffcc;
+      --shadow: 0 20px 60px rgba(0,0,0,.08);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 900px at 70% 20%, #ffe6f0 0%, var(--bg) 60%, #fff 100%);
+      color:var(--text);
+      min-height:100vh;
+      overflow:hidden;
+    }
+
+    /* floating hearts */
+    .heart{
+      position:fixed;
+      bottom:-30px;
+      left:50%;
+      width:14px; height:14px;
+      transform: translateX(-50%) rotate(45deg);
+      background: var(--primary2);
+      opacity:.75;
+      border-radius:3px;
+      pointer-events:none;
+      filter: drop-shadow(0 8px 10px rgba(255,77,125,.25));
+      animation: floatUp linear forwards;
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:14px;height:14px;
+      background:inherit;
+      border-radius:50%;
+    }
+    .heart:before{ left:-7px; top:0; }
+    .heart:after{ left:0; top:-7px; }
+    @keyframes floatUp{
+      from{ transform: translateX(-50%) rotate(45deg) translateY(0) scale(1); }
+      to  { transform: translateX(-50%) rotate(45deg) translateY(-120vh) scale(1.25); opacity:0; }
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .card{
+      width:min(560px, 94vw);
+      background:var(--card);
+      border:1px solid rgba(255,77,125,.18);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      padding:28px 22px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(26px, 3.6vw, 42px);
+      line-height:1.15;
+      letter-spacing:-.01em;
+    }
+    p{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size: 14px;
+    }
+    .btnRow{
+      margin-top:18px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      position:relative;
+      padding:18px 0 10px;
+      min-height:86px;
+    }
+    button{
+      border:0;
+      padding:11px 18px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:13px;
+      letter-spacing:.02em;
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+    }
+    button:active{ transform: scale(.98); }
+    .yes{
+      background: linear-gradient(135deg, var(--primary) 0%, #ff2f6d 100%);
+      color:#fff;
+      box-shadow: 0 14px 30px rgba(176,0,58,.25);
+    }
+    .yes:hover{ filter: brightness(1.05); }
+
+    .no{
+      background:#fff;
+      color:var(--text);
+      border:1px solid rgba(31,41,55,.12);
+      position:absolute;
+      right: 18px;
+      top: 18px;
+      box-shadow: 0 10px 18px rgba(0,0,0,.06);
+    }
+
+    .hint{
+      margin-top:2px;
+      font-size:12px;
+      color: var(--muted);
+    }
+
+    .screen{ display:none; }
+    .screen.active{ display:block; }
+
+    .terms{
+      text-align:left;
+      margin:14px auto 0;
+      width:min(460px, 92%);
+      background:#ffffffb8;
+      border:1px solid rgba(255,77,125,.14);
+      border-radius:18px;
+      padding:14px 14px 10px;
+    }
+    .terms h3{
+      margin:2px 0 10px;
+      font-size:13px;
+      color:#111827;
+      font-weight:900;
+    }
+    .terms ul{
+      margin:0;
+      padding-left:18px;
+      color:#374151;
+      font-size:13px;
+      line-height:1.55;
+    }
+    .terms li{ margin:6px 0; }
+    .agreeWrap{ margin-top:16px; }
+
+    .yay{
+      font-size: clamp(26px, 4.0vw, 44px);
+      margin-bottom:6px;
+      font-weight:900;
+    }
+    .sticker{
+      width:140px;
+      height:140px;
+      border-radius:28px;
+      margin:14px auto 6px;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffe6f0);
+      border:1px solid rgba(255,77,125,.18);
+      box-shadow: 0 18px 40px rgba(255,77,125,.14);
+      font-size:68px;
+    }
+    .small{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footerNote{
+      margin-top:14px;
+      font-size:12px;
+      color:#9ca3af;
+    }
+    .tinyHeart{
+      display:inline-block;
+      transform: translateY(1px);
+      color:#ff2f6d;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+
+      <!-- Screen 1 -->
+      <div class="screen active" id="s1">
+        <h1>কি অবস্থা কলিজার টুকরা<br/>কেমন আছো?</h1>
+
+        <div class="btnRow" id="arena">
+          <button class="yes" id="yes1">ভালো আছি</button>
+          <button class="no" id="noBtn">ভালো নেই</button>
+        </div>
+
+        <div class="hint">“ভালো নেই” বাটনটা চাপার চেষ্টা করো… <span class="tinyHeart">❤</span></div>
+      </div>
+
+      <!-- Screen 2 -->
+      <div class="screen" id="s2">
+        <p style="margin:0 0 10px; font-weight:900; color:#111827;">
+          “ভালো আছি” চাপলে তুমি মেনে নিচ্ছো যে—
+        </p>
+
+        <div class="terms">
+          <h3>ছোট্ট কিছু শর্ত (ভালোবাসার 😄)</h3>
+          <ul>
+            <li>আজ থেকে তোমার হাসি আমার✨</li>
+            <li>রাগ করলে একটু আদর করে মানিয়ে দিতে হবে 😌</li>
+            <li>তোমার খেয়াল—আমি রাখবো বেশি বেশি 💞</li>
+            <li>চা/কফি/আইসক্রিম—সব শেয়ার হবে 🍫</li>
+            <li>দিন শেষে একটাই কথা: “তুমি আমার” 🫶</li>
+            <li>তোমার বর তোমাকে এত এত গুলা ভালোবাসে 🫶</li>
+          </ul>
+          <p class="small">এটা lifetime validity 😎</p>
+        </div>
+
+        <div class="agreeWrap">
+          <button class="yes" id="agree">ঠিক আছে, মেনে নিলাম!</button>
+        </div>
+      </div>
+
+      <!-- Screen 3 -->
+      <div class="screen" id="s3">
+        <div class="yay">ইয়েইই! 🥳<br/>তাহলে ডিল পাকা মহারাণী!</div>
+        <div class="sticker">🫶</div>
+        <p>এখন থেকে তুমি শুধুই আমার...বুঝা গেছে ব্যাপার টা  <span class="tinyHeart">❤</span></p>
+        <div class="footerNote">Made by your husband</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // floating hearts
+    const heartsPerSecond = 2.2;
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const size = 10 + Math.random()*16;
+      const left = Math.random()*100;
+      const dur = 4 + Math.random()*4.5;
+      const opacity = 0.35 + Math.random()*0.55;
+
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      h.style.left = left + "vw";
+      h.style.opacity = opacity;
+      h.style.animationDuration = dur + "s";
+
+      const palette = ["#ff4d7d","#ff2f6d","#ff6aa0","#e11d48"];
+      h.style.background = palette[Math.floor(Math.random()*palette.length)];
+
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), (dur*1000)+200);
+    }
+    setInterval(spawnHeart, 1000/heartsPerSecond);
+
+    // screen switch
+    function show(id){
+      document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    // shy "ভালো নেই" button
+    const arena = document.getElementById("arena");
+    const noBtn = document.getElementById("noBtn");
+
+    function moveNo(){
+      const rect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = rect.width - btnRect.width;
+      const maxY = rect.height - btnRect.height;
+
+      const x = 8 + Math.random() * Math.max(0, maxX - 16);
+      const y = 8 + Math.random() * Math.max(0, maxY - 16);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.right = "auto";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("click", (e)=>{ e.preventDefault(); moveNo(); });
+    noBtn.addEventListener("touchstart", (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+
+    // actions
+    document.getElementById("yes1").addEventListener("click", ()=> show("s2"));
+    document.getElementById("agree").addEventListener("click", ()=> show("s3"));
+
+    setTimeout(moveNo, 250);
+  </script>
+</body>
+</html>
